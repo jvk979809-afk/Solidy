@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escobar Proteção Veicular | Marcos Vinícius</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background: #fafbf7;
+      color: #1d2530;
+      line-height: 1.5;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: #006747;
+      color: white;
+      font-size: 14px;
+      padding: 11px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar a {
+      color: #f7cf00;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* HEADER - REDUZIDO */
+    header {
+      background: rgba(250, 251, 247, 0.96);
+      padding: 10px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e8ebe3;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-aura {
+      font-size: 22px;
+      font-weight: 700;
+      color: #006747;
+      line-height: 1.1;
+    }
+
+    .logo-aura span {
+      font-size: 10px;
+      display: block;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: #163c31;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1d2530;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #006747;
+    }
+
+    .btn-green {
+      background: #006747;
+      color: white !important;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 70px 40px 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .hero-label {
+      color: #006747;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: #006747;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      line-height: 1.15;
+      color: #163c31;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: #3d4a57;
+      margin-bottom: 24px;
+      max-width: 480px;
+    }
+
+    .checks {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      font-size: 14.5px;
+      color: #163c31;
+    }
+
+    .cards-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+    }
+
+    .card-info {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(21, 59, 48, 0.04);
+      border: 1px solid #eef1e8;
+    }
+
+    .card-info strong {
+      display: block;
+      font-size: 14.5px;
+      color: #163c31;
+    }
+
+    .card-info span {
+      font-size: 13px;
+      color: #5a6570;
+    }
+
+    /* FORM */
+    .form-box {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 45px rgba(21, 59, 48, 0.07);
+      border: 1px solid #eef1e8;
+    }
+
+    .form-box h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #163c31;
+      margin-bottom: 6px;
+    }
+
+    .form-box > p {
+      color: #5a6570;
+      margin-bottom: 26px;
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #1d2530;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #d8ddd3;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      background: #fafbf7;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #006747;
+      background: white;
+    }
+
+    .btn-yellow {
+      width: 100%;
+      background: #f7cf00;
+      color: #153b2c;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .btn-yellow:hover {
+      background: #e6c000;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 13px;
+      color: #5a6570;
+      margin-top: 14px;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    .section-label {
+      color: #006747;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 34px;
+      color: #163c31;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      color: #3d4a57;
+      font-size: 16.5px;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+
+    /* SOBRE */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 12px 40px rgba(21, 59, 48, 0.12);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* BENEFÍCIOS */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .benefit-card {
+      background: #f0f3eb;
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+
+    .benefit-card h3 {
+      font-size: 17px;
+      margin-bottom: 18px;
+      color: #163c31;
+      font-weight: 600;
+    }
+
+    .benefit-card ul {
+      list-style: none;
+    }
+
+    .benefit-card li {
+      padding: 9px 0;
+      border-bottom: 1px solid #dce1d6;
+      font-size: 14.5px;
+      color: #1d2530;
+    }
+
+    .benefit-card li:last-child {
+      border-bottom: none;
+    }
+
+    /* COMO FUNCIONA */
+    .steps {
+      background: #006747;
+      color: white;
+      padding: 90px 40px;
+    }
+
+    .steps-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .steps h2 {
+      font-size: 34px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .step {
+      margin-bottom: 28px;
+    }
+
+    .step-number {
+      color: #f7cf00;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .step h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      opacity: 0.88;
+      font-size: 15px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #dce1d6;
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      font-size: 16.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      color: #163c31;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #f0f3eb;
+      padding: 60px 40px 28px;
+    }
+
+    .footer-content {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr;
+      gap: 50px;
+    }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 40px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid #dce1d6;
+      font-size: 13px;
+      color: #5a6570;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 900px) {
+      .hero, .about, .benefits-grid, .steps-inner, .footer-content {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 12px 20px;
+      }
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+      .hero {
+        padding: 40px 20px;
+      }
+      .hero h1 {
+        font-size: 32px;
+      }
+      section {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span>Proteção veicular com atendimento de verdade.</span>
+    <a href="#">Com a força da Solidy Benefícios →</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logos">
+      <div class="logo-aura">
+        Escobar<span>PROTEÇÃO VEICULAR</span>
+      </div>
+      <div style="width:1px;height:24px;background:#d0d5c8;"></div>
+      <div style="font-weight:700;color:#006747;font-size:16px;">SOLIDY</div>
+    </div>
+    
+    <nav>
+      <a href="#marcos">Conheça Marcos</a>
+      <a href="#protecao">A proteção</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#cotacao" class="btn-green">Quero uma cotação →</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div>
+      <div class="hero-label">CARRO, MOTO E CAMIONETE</div>
+      <h1>O acidente acontece sem avisar. A proteção precisa vir antes.</h1>
+      <p class="hero-desc">Seu caminho merece mais tranquilidade. Eu ajudo você a encontrar a proteção certa para o seu veículo.</p>
+      
+      <div class="checks">
+        <span>✓ Roubo / Furto / Colisão</span>
+        <span>✓ Assistência 24h</span>
+        <span>✓ Sem perfil de condutor</span>
+      </div>
+
+      <div class="cards-info">
+        <div class="card-info">
+          <div>
+            <strong>+140 mil veículos</strong>
+            <span>Protegidos pela Solidy</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <strong>Cadastrada na SUSEP</strong>
+            <span>Solidy Benefícios</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div>
+            <strong>Vistoria pelo celular</strong>
+            <span>Sem levar o veículo a lugar nenhum</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-box" id="cotacao">
+      <h2>Receba sua cotação em menos de 1 minuto</h2>
+      <p>A proposta do seu veículo chega no seu WhatsApp.</p>
+      
+      <form id="formCotacao">
+        <div class="form-group">
+          <label>Seu Nome *</label>
+          <input type="text" id="nome" placeholder="Digite seu nome" required>
+        </div>
+        <div class="form-group">
+          <label>Telefone (DDD + Número) *</label>
+          <input type="tel" id="telefone" placeholder="Digite seu número com ddd" required>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Veículo *</label>
+          <select id="veiculo" required>
+            <option value="">Selecione o tipo</option>
+            <option value="Carro">Carro</option>
+            <option value="Moto">Moto</option>
+            <option value="Camionete">Camionete</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-yellow">Solicitar Cotação</button>
+        <p class="form-note">Após enviar, você será direcionado para o WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- SOBRE O MARCOS -->
+  <section id="marcos">
+    <div class="about">
+      <div class="about-photo">
+        <img src="foto-marcos.jpeg" alt="Marcos Vinícius - Consultor Solidy Benefícios">
+      </div>
+      <div>
+        <div class="section-label">PRAZER, MARCOS.</div>
+        <h2 class="section-title">Por trás da Escobar, alguém para ouvir você.</h2>
+        <p class="section-desc" style="margin-bottom: 18px;">
+          Sou Marcos Vinícius, consultor da Solidy Benefícios em Aparecida de Goiânia/GO. A Escobar nasce para aproximar você da proteção veicular, com uma conversa clara e atenção ao que importa na sua rotina.
+        </p>
+        <p style="margin-bottom: 28px; color: #3d4a57;">
+          Meu papel é apresentar a proposta, explicar as condições e ajudar você a dar os próximos passos com informação.
+        </p>
+        <a href="https://wa.me/5562994788053" style="color:#006747;font-weight:600;text-decoration:none;font-size:16px;">
+          Falar comigo no WhatsApp →
+        </a>
+        <p style="margin-top:32px;font-weight:700;font-size:20px;color:#163c31;">Marcos Vinícius</p>
+        <p style="font-size:13px;color:#5a6570;letter-spacing:0.5px;">CONSULTOR SOLIDY BENEFÍCIOS</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section id="protecao">
+    <h2 class="section-title">Qual veículo acompanha você?</h2>
+    <p class="section-desc">Veja os benefícios disponíveis para cada categoria.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <h3>Seu patrimônio protegido</h3>
+        <ul>
+          <li>✓ 100% da tabela FIPE</li>
+          <li>✓ Roubo e furto</li>
+          <li>✓ Colisão</li>
+          <li>✓ Perda total ou parcial</li>
+          <li>✓ Fenômenos da natureza</li>
+        </ul>
+      </div>
+      <div class="benefit-card">
+        <h3>Ajuda de verdade, 24h</h3>
+        <ul>
+          <li>✓ Atendimento de assistência 24h</li>
+          <li>✓ Guincho em caso de colisão</li>
+          <li>✓ Socorro elétrico e mecânico</li>
+          <li>✓ Auxílio com bateria</li>
+          <li>✓ Auxílio na troca de pneu</li>
+        </ul>
+      </div>
+      <div class="benefit-card">
+        <h3>Mais facilidade para você</h3>
+        <ul>
+          <li>✓ Perfil livre para condutores</li>
+          <li>✓ Sem consulta ao SPC/Serasa</li>
+          <li>✓ Renovação automática</li>
+          <li>✓ Assistência profissional</li>
+          <li>✓ Amigo Médico para o titular</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <div class="steps" id="como-funciona">
+    <div class="steps-inner">
+      <div>
+        <h2>SEM COMPLICAR A SUA ROTINA</h2>
+        <p style="font-size:17px;opacity:0.9;margin-bottom:28px;max-width:360px;">
+          Eu acompanho você em cada etapa.
+        </p>
+        <a href="#cotacao" style="color:#f7cf00;font-weight:600;text-decoration:none;font-size:16px;">
+          Vamos começar? →
+        </a>
+      </div>
+      <div>
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Conte um pouco sobre você</h3>
+          <p>Me diga o tipo de veículo e o que você precisa proteger.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Receba a proposta</h3>
+          <p>Eu te envio a cotação com as condições claras no WhatsApp.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Escolha com tranquilidade</h3>
+          <p>Se fizer sentido, seguimos com documentação e adesão.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section id="duvidas">
+    <h2 class="section-title">Dúvidas frequentes</h2>
+    
+    <div class="faq-item">
+      <div class="faq-question">Existe análise de perfil do condutor? <span>+</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Quando vence a primeira mensalidade? <span>+</span></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Pedir uma cotação já me torna associado? <span>+</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <div class="logo-aura" style="margin-bottom:14px;">Escobar<span>PROTEÇÃO VEICULAR</span></div>
+        <p style="color:#3d4a57;max-width:280px;margin-bottom:12px;">Mais cuidado para seguir.<br>Mais liberdade para viver.</p>
+        <p style="font-size:14px;color:#3d4a57;line-height:1.6;">
+          <strong>Escobar Proteção Veicular</strong><br>
+          CNPJ 69.625.755/0001-88<br>
+          Responsável: Marcos Vinícius<br>
+          Aparecida de Goiânia/GO
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:14px;color:#163c31;">Vamos conversar</h4>
+        <p style="margin-bottom:6px;">(62) 99478-8053</p>
+        <p>marcossolidyoficial@gmail.com</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:14px;color:#163c31;">Informação e transparência</h4>
+        <p style="margin-bottom:6px;">Política de Privacidade</p>
+        <p>Termos de Uso</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Escobar Proteção Veicular — Marcos Vinícius</span>
+      <span>Seu caminho merece cuidado.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('formCotacao').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const veiculo = document.getElementById('veiculo').value;
+
+      if (!nome || !telefone || !veiculo) {
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+
+      const mensagem = `Olá Marcos! Quero solicitar uma cotação.%0A%0A*Nome:* ${nome}%0A*Telefone:* ${telefone}%0A*Tipo de Veículo:* ${veiculo}`;
+
+      const url = `https://wa.me/5562994788053?text=${mensagem}`;
+
+      window.open(url, '_blank');
+    });
+  </script>
+
+</body>
+</html>
